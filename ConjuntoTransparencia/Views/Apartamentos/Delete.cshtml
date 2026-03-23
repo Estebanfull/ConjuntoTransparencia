@@ -1,0 +1,27 @@
+﻿@model ConjuntoTransparencia.Models.Apartamentos
+
+@{
+    ViewData["Title"] = "Delete";
+}
+
+<h1>Eliminar</h1>
+
+<h3>¿Estás seguro de que quieres eliminar este registro?</h3>
+<div>
+    <h4>Apartamento</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">
+            Apartamento
+        </dt>
+        <dd class="col-sm-10">
+            Torre @Model.Torre - Apto @Model.Numero
+        </dd>
+    </dl>
+    
+    <form asp-action="Delete">
+        <input type="hidden" asp-for="Id" />
+        <input type="submit" value="Eliminar" class="btn btn-danger" /> |
+        <a asp-action="Index">Volver</a>
+    </form>
+</div>

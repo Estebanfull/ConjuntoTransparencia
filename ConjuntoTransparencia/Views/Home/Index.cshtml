@@ -1,0 +1,55 @@
+﻿<h1>DASHBOARD FINANCIERO</h1>
+
+<div class="row">
+
+    <div class="col-md-4">
+        <div class="card bg-success text-white p-3">
+            <h4>Total Ingresos</h4>
+            <h2>$@ViewBag.TotalIngresos</h2>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card bg-danger text-white p-3">
+            <h4>Total Gastos</h4>
+            <h2>$@ViewBag.TotalGastos</h2>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card bg-primary text-white p-3">
+            <h4>Balance</h4>
+            <h2>$@ViewBag.Balance</h2>
+        </div>
+    </div>
+
+</div>
+
+<h3>Estado de pagos por apartamento</h3>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Apartamento</th>
+            <th>Estado</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in ViewBag.EstadoPagos)
+        {
+            <tr>
+                <td>Torre @item.Torre - Apto @item.Numero</td>
+                <td>
+                    @if (item.Pagado)
+                    {
+                        <span class="text-success">Pagado</span>
+                    }
+                    else
+                    {
+                        <span class="text-danger">Pendiente</span>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
